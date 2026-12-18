@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogActions, MatDialogContent } from '@angular/material/dialog';
 import { Button } from '@shared/shared-ui/button/button';
 import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe';
@@ -13,6 +13,7 @@ import {
   selector: 'app-modal-base',
   imports: [Button, MatDialogContent, MatDialogActions, TranslateFallbackPipe],
   templateUrl: './modal-base.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './modal-base.scss',
 })
 export class ModalBase {

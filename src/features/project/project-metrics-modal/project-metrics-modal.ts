@@ -1,4 +1,4 @@
-import { Component, effect, inject, OnDestroy, signal } from '@angular/core';
+import { Component, effect, inject, OnDestroy, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ModalDataConfiguration } from '@shared/model-ui/modal-configuration/modal-data-configuration/modal-data-configuration';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
@@ -12,6 +12,7 @@ import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe
   selector: 'app-project-metrics-modal',
   imports: [FormField, FormsModule, ModalBase, TranslateFallbackPipe, ReactiveFormsModule],
   templateUrl: './project-metrics-modal.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './project-metrics-modal.scss',
 })
 export class ProjectMetricsModal implements OnDestroy {

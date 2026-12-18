@@ -1,4 +1,4 @@
-import { Component, DestroyRef, effect, inject, OnDestroy, signal } from '@angular/core';
+import { Component, DestroyRef, effect, inject, OnDestroy, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ProcessService } from '@features/process-component/process-service';
 import { ModalDataConfiguration } from '@shared/model-ui/modal-configuration/modal-data-configuration/modal-data-configuration';
@@ -15,6 +15,7 @@ import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe
   selector: 'app-process-modal',
   imports: [FormField, FormsModule, ModalBase, TranslateFallbackPipe, ReactiveFormsModule],
   templateUrl: './process-modal.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './process-modal.scss',
 })
 export class ProcessModal implements OnDestroy {

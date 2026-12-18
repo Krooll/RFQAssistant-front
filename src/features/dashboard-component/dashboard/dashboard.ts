@@ -1,4 +1,4 @@
-import { Component, computed, inject, Signal } from '@angular/core';
+import { Component, computed, inject, Signal, ChangeDetectionStrategy } from '@angular/core';
 import { UserDataService } from '@core/services/user-data-service/user-data';
 import { Router, RouterOutlet } from '@angular/router';
 import { RouteEndpoints } from '@env/route-endpoints';
@@ -14,6 +14,7 @@ import { LanguageModal } from '@shared/shared-ui/language-modal/language-modal';
   selector: 'app-dashboard-component',
   imports: [RouterOutlet, NavbarMenu],
   templateUrl: './dashboard.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dashboard.scss',
 })
 export class Dashboard {

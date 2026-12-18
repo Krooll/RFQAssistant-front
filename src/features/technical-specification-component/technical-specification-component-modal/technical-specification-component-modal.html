@@ -4,7 +4,7 @@
   (submitOutput)="onSubmit()"
   (closeOutput)="closeCurrentModal()"
   (updateOutput)="onSubmit()"
-  [buttonDisabled]="formGroup()?.invalid"
+  [buttonDisabled]="$safeNavigationMigration(formGroup()?.invalid)"
 >
   <form class="d-flex justify-content-between" [formGroup]="formGroup()!">
     <div class="modal-split-container p-1">
@@ -109,7 +109,7 @@
           <app-button
             class="ms-2"
             [buttonConfiguration]="buttonConfiguration"
-            [buttonDisabled]="formGroup()?.disabled"
+            [buttonDisabled]="$safeNavigationMigration(formGroup()?.disabled)"
             (emitButtonClick)="_technicalSpecificationComponentService.removeSelectedItemFromCurrentList(_technicalSpecificationComponentService.selectedProcessList, item.id)"
           >
             <i class="bi bi-x"></i>
@@ -153,7 +153,7 @@
           <app-button
             class="ms-2"
             [buttonConfiguration]="buttonConfiguration"
-            [buttonDisabled]="formGroup()?.disabled"
+            [buttonDisabled]="$safeNavigationMigration(formGroup()?.disabled)"
             (emitButtonClick)="_technicalSpecificationComponentService.removeSelectedItemFromCurrentList(_technicalSpecificationComponentService.selectedMaterialList, item.id)"
           >
             <i class="bi bi-x"></i>

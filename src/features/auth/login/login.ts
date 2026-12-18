@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CreateAuthRequest } from '@core/dtos';
 import { Router } from '@angular/router';
@@ -19,6 +19,7 @@ import { RouteEndpoints } from '@env/route-endpoints';
   selector: 'app-login',
   imports: [ReactiveFormsModule, TranslateFallbackPipe, Button, FormField],
   templateUrl: './login.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './login.scss',
 })
 export class Login {

@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ModalService } from '@core/services/modal-service/modal-service';
 import { ModalDataConfiguration } from '@shared/model-ui/modal-configuration/modal-data-configuration/modal-data-configuration';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
@@ -14,6 +14,7 @@ import { ModalType } from '@shared/model-ui/modal-configuration/modal-types/moda
   selector: 'app-delete-modal',
   imports: [ModalBase, TranslateFallbackPipe],
   templateUrl: './delete-modal.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './delete-modal.scss',
 })
 export class DeleteModal {

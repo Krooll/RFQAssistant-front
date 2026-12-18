@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, input, output } from '@angular/core';
+import { Component, DestroyRef, inject, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe';
 import { AuthorizationService } from '@core/services/auth-service/authorization';
 import { Button } from '@shared/shared-ui/button/button';
@@ -17,6 +17,7 @@ import { filter, map } from 'rxjs';
   selector: 'app-navbar-menu',
   imports: [TranslateFallbackPipe, Button],
   templateUrl: './navbar-menu.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navbar-menu.scss',
 })
 export class NavbarMenu {

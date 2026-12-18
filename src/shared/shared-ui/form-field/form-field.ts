@@ -1,4 +1,4 @@
-import { Component, contentChild } from '@angular/core';
+import { Component, contentChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgControl } from '@angular/forms';
 import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe';
 
@@ -6,6 +6,7 @@ import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe
   selector: 'app-form-field',
   imports: [TranslateFallbackPipe],
   templateUrl: './form-field.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './form-field.scss',
 })
 export class FormField {

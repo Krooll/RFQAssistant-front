@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnDestroy, signal } from '@angular/core';
+import { Component, DestroyRef, inject, OnDestroy, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ModalDataConfiguration } from '@shared/model-ui/modal-configuration/modal-data-configuration/modal-data-configuration';
 import { CreateProjectRequest, SimpleProjectDto } from '@core/dtos';
@@ -18,6 +18,7 @@ import { DateService } from '@core/services/date-service/date-service';
   selector: 'app-project-modal',
   imports: [TranslateFallbackPipe, ReactiveFormsModule, FormField, ModalBase],
   templateUrl: './project-modal.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './project-modal.scss',
 })
 export class ProjectModal implements OnDestroy {

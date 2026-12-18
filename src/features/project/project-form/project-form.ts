@@ -1,4 +1,15 @@
-import { Component, computed, DestroyRef, effect, inject, Injector, model, OnDestroy, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  inject,
+  Injector,
+  model,
+  OnDestroy,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { ProjectDto, UpdateProjectRequest } from '@core/dtos';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe';
@@ -19,6 +30,7 @@ import { MetricService } from '@core/services/metric-service/metric-service';
   imports: [TranslateFallbackPipe, FormsModule, ReactiveFormsModule, Button, FormField, ProjectMetrics, Table],
   providers: [ProjectFormService, MetricService],
   templateUrl: './project-form.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './project-form.scss',
 })
 export class ProjectForm implements OnDestroy {

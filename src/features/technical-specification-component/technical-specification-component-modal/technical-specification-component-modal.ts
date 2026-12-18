@@ -1,4 +1,14 @@
-import { Component, DestroyRef, effect, inject, OnDestroy, OnInit, signal, WritableSignal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  effect,
+  inject,
+  OnDestroy,
+  OnInit,
+  signal,
+  WritableSignal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ComponentDto, CreateComponentRequest, UpdateComponentRequest } from '@core/dtos';
 import { ModalType, ModalTypes } from '@shared/model-ui/modal-configuration/modal-types/modal-types';
@@ -25,6 +35,7 @@ import { FormService } from '@core/services/form-service/form-service';
   imports: [ModalBase, FormsModule, ReactiveFormsModule, FormField, TranslateFallbackPipe, Button],
   providers: [TechnicalSpecificationComponentService],
   templateUrl: './technical-specification-component-modal.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './technical-specification-component-modal.scss',
 })
 export class TechnicalSpecificationComponentModal implements OnInit, OnDestroy {

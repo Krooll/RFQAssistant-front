@@ -1,4 +1,4 @@
-import { Component, effect, inject, Injector, model } from '@angular/core';
+import { Component, effect, inject, Injector, model, ChangeDetectionStrategy } from '@angular/core';
 import { SupplierDto } from '@core/dtos';
 import { SupplierProjectService } from '@features/supplier-project/supplier-project-service';
 import { SupplierService } from '@features/supplier-component/supplier-service';
@@ -8,6 +8,7 @@ import { SupplierService } from '@features/supplier-component/supplier-service';
   imports: [],
   providers: [SupplierProjectService, SupplierService],
   templateUrl: './supplier-project.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './supplier-project.scss',
 })
 export class SupplierProject {

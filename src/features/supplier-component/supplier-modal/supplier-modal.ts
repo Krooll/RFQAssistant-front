@@ -1,4 +1,13 @@
-import { Component, DestroyRef, effect, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  effect,
+  inject,
+  OnDestroy,
+  OnInit,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { ModalDataConfiguration } from '@shared/model-ui/modal-configuration/modal-data-configuration/modal-data-configuration';
 import { CreateSupplierRequest, ProcessDto, SupplierDto, UpdateSupplierRequest } from '@core/dtos';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
@@ -24,6 +33,7 @@ import { FormService } from '@core/services/form-service/form-service';
   selector: 'app-supplier-modal',
   imports: [FormField, ModalBase, ReactiveFormsModule, TranslateFallbackPipe, Button],
   templateUrl: './supplier-modal.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './supplier-modal.scss',
 })
 export class SupplierModal implements OnInit, OnDestroy {

@@ -1,4 +1,13 @@
-import { Component, DestroyRef, effect, inject, model, OnDestroy, signal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  effect,
+  inject,
+  model,
+  OnDestroy,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { ActivateUserDto, ActivateUserRequest } from '@core/dtos';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivateUserService } from '@features/activate-user-component/activate-user-service';
@@ -15,6 +24,7 @@ import { ButtonTypes } from '@shared/model-ui/button-configuration/button-config
   selector: 'app-activate-user-component',
   imports: [TranslateFallbackPipe, FormField, ReactiveFormsModule, Button],
   templateUrl: './activate-user.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './activate-user.scss',
 })
 export class ActivateUser implements OnDestroy {

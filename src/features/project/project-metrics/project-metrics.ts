@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Button } from '@shared/shared-ui/button/button';
 import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe';
@@ -13,6 +13,7 @@ import {
   selector: 'app-project-metrics',
   imports: [DatePipe, Button, TranslateFallbackPipe],
   templateUrl: './project-metrics.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './project-metrics.scss',
 })
 export class ProjectMetrics {
