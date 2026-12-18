@@ -10,8 +10,19 @@
       @for (column of displayedColumns(); track column) {
       <ng-container [matColumnDef]="column" [stickyEnd]="column === 'actions'">
         <th mat-header-cell *matHeaderCellDef [mat-sort-header]="column ?? ''" [disabled]="!isColumnSortable(column)">
-          @if (column === 'actions') { {{ 'TABLE.actions' | translateFallback: 'Akcje' }} } @else { {{
-          getColumnTranslationKey(column) | translateFallback: column }} }
+          <div class="d-flex flex-column mt-3 mb-2">
+            @if (column === 'actions') { {{ 'TABLE.actions' | translateFallback: 'Akcje' }} } @else { {{
+            getColumnTranslationKey(column) | translateFallback: column }} } @if (column !== 'actions' && column !==
+            'documents' && column !== 'id') {
+            <input
+              type="text"
+              class="form-control form-control-sm mt-1"
+              (click)="$event.stopPropagation()"
+              (input)="onInputFilterChange(column, $event)"
+              placeholder="Filtruj..."
+            />
+            }
+          </div>
         </th>
 
         <td mat-cell *matCellDef="let element">

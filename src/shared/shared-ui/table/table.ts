@@ -1,4 +1,4 @@
-import { Component, effect, inject, input, output, signal } from '@angular/core';
+import { Component, effect, inject, input, NgZone, output, signal } from '@angular/core';
 import {
   MatCell,
   MatCellDef,
@@ -15,7 +15,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { MatPaginator, MatPaginatorIntl, PageEvent } from '@angular/material/paginator';
 import { PageRequestParams } from '@core/core-dtos/page-request-params/page-request-params';
 import { MatSort, MatSortHeader, Sort } from '@angular/material/sort';
-import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import {
   ButtonConfiguration,
   ButtonSizes,
@@ -23,13 +22,12 @@ import {
   ButtonVariants,
 } from '@shared/model-ui/button-configuration/button-configuration';
 import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe';
-import { Roles } from '@core/core-dtos/roles/roles';
 import { customPaginatorTranslate } from '@shared/shared-ui/table/fn/custom-paginator-translate';
 import { Button } from '@shared/shared-ui/button/button';
 import { MatCheckbox } from '@angular/material/checkbox';
-import { ProjectStatuses } from '@features/project/types/project-status/project-status';
 import { TableActionButtons } from '@shared/model-ui/table-action-buttons/table-action-buttons';
 import { DateService } from '@core/services/date-service/date-service';
+import { TableService } from '@shared/shared-ui/table/table-service';
 
 @Component({
   selector: 'app-table',
@@ -51,12 +49,17 @@ import { DateService } from '@core/services/date-service/date-service';
     Button,
     MatCheckbox,
   ],
-  providers: [{ provide: MatPaginatorIntl, useFactory: customPaginatorTranslate, deps: [TranslateService] }],
+  providers: [
+    { provide: MatPaginatorIntl, useFactory: customPaginatorTranslate, deps: [TranslateService] },
+    { provide: TableService },
+  ],
   templateUrl: './table.html',
   styleUrl: './table.scss',
 })
-export class Table<T> {
+export class Table<T extends Record<string, any>> {
+  private readonly _tableComponentService = inject(TableService);
   private readonly _dateService = inject(DateService);
+  private readonly _ngZone = inject(NgZone);
 
   public dataSource = input.required<T[]>();
   public pageParams = input.required<PageRequestParams>();
@@ -64,6 +67,7 @@ export class Table<T> {
   public pageSizeOptions = input<number[]>([5, 10, 15, 20, 25, 50, 100]);
 
   protected displayedColumns = signal<string[] | []>([]);
+  protected firstItem = signal<T | null>(null);
 
   public pageChange = output<PageRequestParams>();
   public infoClick = output<number>();
@@ -72,6 +76,8 @@ export class Table<T> {
   public downloadClick = output<number>();
   public uploadClick = output<number>();
   public deleteDocumentClick = output<number>();
+
+  private filterTimeout: number | undefined;
 
   protected actionButtons: TableActionButtons<T>[] = [
     {
@@ -112,17 +118,21 @@ export class Table<T> {
     effect(() => {
       const dataSource = this.dataSource();
 
-      if (dataSource) {
-        this.getDisplayColumnKeys(dataSource);
+      if (dataSource && dataSource.length > 0) {
+        this.firstItem.set(dataSource[0]);
+        this.getDisplayColumnKeys();
+      } else {
+        this.firstItem.set(null);
       }
     });
   }
 
-  private getDisplayColumnKeys(dataSource: T[]): void {
-    if (dataSource && dataSource.length > 0) {
-      const keys = Object.keys(dataSource[0] as string[]);
+  private getDisplayColumnKeys(): void {
+    const item = this.firstItem();
+    if (item) {
+      const keys = Object.keys(item);
 
-      if (!keys.includes('actions')) {
+      if (keys.length > 0 && !keys.includes('actions')) {
         keys.push('actions');
       }
 
@@ -148,8 +158,46 @@ export class Table<T> {
     });
   }
 
+  public onFilterChange(columnKey: string, value: any): void {
+    const currentParams = this.pageParams();
+    let targetKey = columnKey;
+    const item = this.firstItem();
+
+    if (item && Array.isArray(item[columnKey])) {
+      targetKey = `${columnKey}.name`;
+    }
+
+    const updatedSpec = {
+      ...currentParams.spec,
+      [targetKey]: value === '' ? undefined : value,
+    };
+
+    this.pageChange.emit({
+      ...currentParams,
+      page: 0,
+      spec: updatedSpec,
+    });
+  }
+
+  public onInputFilterChange(columnKey: string, event: Event): void {
+    const target = event.target as HTMLInputElement | null;
+    const value = target ? target.value : '';
+
+    if (this.filterTimeout) {
+      clearTimeout(this.filterTimeout);
+    }
+
+    this._ngZone.runOutsideAngular(() => {
+      this.filterTimeout = window.setTimeout(() => {
+        this._ngZone.run(() => {
+          this.onFilterChange(columnKey, value);
+        });
+      }, 500);
+    });
+  }
+
   protected onInfoButtonClick(element: T): void {
-    const id = Number((element as Record<string, any>)['id']);
+    const id = Number(element['id']);
     this.infoClick.emit(id);
   }
 
@@ -170,24 +218,24 @@ export class Table<T> {
   }
 
   protected onDeleteClick(element: T): void {
-    const id = Number((element as Record<string, any>)['id']);
+    const id = Number(element['id']);
     this.deleteClick.emit(id);
   }
 
-  protected dropColumn(event: CdkDragDrop<string>): void {
-    const currentColumns = [...this.displayedColumns()];
-
-    const previousIndex = currentColumns.indexOf(event.item.data);
-    const currentIndex = currentColumns.indexOf(event.container.data); // lub event.currentIndex
-
-    if (previousIndex !== -1 && currentIndex !== -1) {
-      moveItemInArray(currentColumns, previousIndex, currentIndex);
-      this.displayedColumns.set(currentColumns);
-    }
-  }
+  // protected dropColumn(event: CdkDragDrop<string>): void {
+  //   const currentColumns = [...this.displayedColumns()];
+  //
+  //   const previousIndex = currentColumns.indexOf(event.item.data);
+  //   const currentIndex = currentColumns.indexOf(event.container.data); // lub event.currentIndex
+  //
+  //   if (previousIndex !== -1 && currentIndex !== -1) {
+  //     moveItemInArray(currentColumns, previousIndex, currentIndex);
+  //     this.displayedColumns.set(currentColumns);
+  //   }
+  // }
 
   protected getCellContent(element: T, column: string): any {
-    const value = (element as Record<string, any>)[column];
+    const value = element[column];
 
     switch (true) {
       case column === 'documents':
@@ -204,61 +252,35 @@ export class Table<T> {
   }
 
   protected getColumnTranslationKey(column: string): string {
-    if (column === 'actions') {
-      return 'TABLE.actions';
-    }
-
-    return `TABLE.${column}`;
+    return this._tableComponentService.getColumnTranslationKey(column);
   }
 
   protected getEnumTranslationKey(column: string): string {
-    switch (column) {
-      case Roles.admin:
-        return 'TABLE.admin';
-      case Roles.manager:
-        return 'TABLE.manager';
-      case Roles.employee:
-        return 'TABLE.employee';
-      case Roles.supplier:
-        return 'TABLE.supplier';
-      case ProjectStatuses.active:
-        return 'TABLE.active';
-      case ProjectStatuses.inactive:
-        return 'TABLE.inactive';
-      case ProjectStatuses.suspended:
-        return 'TABLE.suspended';
-      default:
-        return '';
-    }
+    return this._tableComponentService.getEnumTranslationKey(column);
   }
 
   protected isDateString(value: any): boolean {
-    if (typeof value !== 'string') return false;
-
-    const isoDateRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/;
-    return isoDateRegex.test(value);
+    return this._tableComponentService.isDateString(value);
   }
 
   protected isBoolean(value: any): boolean {
-    return typeof value === 'boolean';
+    return this._tableComponentService.isBoolean(value);
   }
 
   protected isColumnSortable(column: string): boolean {
+    const item = this.firstItem();
+
     if (column === 'actions') {
       return false;
     }
 
-    const dataSource = this.dataSource();
-    if (dataSource && dataSource.length > 0) {
-      const sampleItem = dataSource[0] as Record<string, any>;
-      const value = sampleItem[column];
-
-      if (Array.isArray(value)) {
-        return false;
-      }
+    if (!item) {
+      return false;
     }
 
-    return true;
+    const value = item[column];
+
+    return !Array.isArray(value);
   }
 
   protected readonly ButtonTypes = ButtonTypes;
