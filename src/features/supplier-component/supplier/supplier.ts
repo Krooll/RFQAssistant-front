@@ -1,4 +1,4 @@
-import { Component, inject, Injector, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, Injector, OnInit } from '@angular/core';
 import { SupplierService } from '@features/supplier-component/supplier-service';
 import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe';
 import { ButtonTypes } from '@shared/model-ui/button-configuration/button-configuration';
@@ -10,7 +10,6 @@ import { Button } from '@shared/shared-ui/button/button';
   imports: [TranslateFallbackPipe, Table, Button],
   providers: [SupplierService],
   templateUrl: './supplier.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './supplier.scss',
 })
 export class Supplier implements OnInit {

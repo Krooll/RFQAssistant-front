@@ -1,13 +1,4 @@
-import {
-  Component,
-  DestroyRef,
-  effect,
-  inject,
-  OnDestroy,
-  OnInit,
-  signal,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, DestroyRef, effect, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { UserService } from '@features/user-component/user-service';
 import { ModalDataConfiguration } from '@shared/model-ui/modal-configuration/modal-data-configuration/modal-data-configuration';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
@@ -27,7 +18,6 @@ import { FormService } from '@core/services/form-service/form-service';
   selector: 'app-user-modal',
   imports: [ModalBase, FormField, FormsModule, TranslateFallbackPipe, ReactiveFormsModule, NgClass],
   templateUrl: './user-modal.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './user-modal.scss',
 })
 export class UserModal implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { ModalDataConfiguration } from '@shared/model-ui/modal-configuration/modal-data-configuration/modal-data-configuration';
 import { UserDto } from '@core/dtos';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
@@ -14,7 +14,6 @@ import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe
   selector: 'app-language-modal',
   imports: [ModalBase, Button, TranslateFallbackPipe],
   templateUrl: './language-modal.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './language-modal.scss',
 })
 export class LanguageModal {

@@ -1,4 +1,4 @@
-import { Component, inject, Injector, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, Injector, OnInit } from '@angular/core';
 import { MaterialService } from '@features/material-component/material-service';
 import { Button } from '@shared/shared-ui/button/button';
 import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe';
@@ -10,7 +10,6 @@ import { Table } from '@shared/shared-ui/table/table';
   imports: [Button, TranslateFallbackPipe, Table],
   providers: [MaterialService],
   templateUrl: './material.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './material.scss',
 })
 export class Material implements OnInit {

@@ -9,11 +9,11 @@
 
 tr:hover {
   cursor: pointer;
-  background: var(--table-hover-color) !important;;
+  background: var(--table-hover-color) !important;
   transition: 0.25s ease-in-out;
 }
 
-td{
+td {
   border-bottom: 1px solid var(--table-header-bg);
   color: var(--table-text-color);
 }

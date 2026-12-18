@@ -1,4 +1,4 @@
-import { Component, inject, Injector, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, Injector, OnInit } from '@angular/core';
 import { ProcessService } from '@features/process-component/process-service';
 import { Button } from '@shared/shared-ui/button/button';
 import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe';
@@ -10,7 +10,6 @@ import { Table } from '@shared/shared-ui/table/table';
   imports: [Button, TranslateFallbackPipe, Table],
   providers: [ProcessService],
   templateUrl: './process.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './process.scss',
 })
 export class Process implements OnInit {

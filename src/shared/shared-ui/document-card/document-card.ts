@@ -1,4 +1,4 @@
-import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { DocumentDto } from '@core/dtos';
 import { Button } from '@shared/shared-ui/button/button';
 import {
@@ -13,7 +13,6 @@ import { DocumentCardAction, documentCardActions } from '@shared/model-ui/docume
   selector: 'app-document-card',
   imports: [Button, TranslateFallbackPipe],
   templateUrl: './document-card.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './document-card.scss',
 })
 export class DocumentCard {

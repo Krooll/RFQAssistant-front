@@ -1,4 +1,4 @@
-import { Component, effect, inject, input, NgZone, output, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, effect, inject, input, NgZone, output, signal } from '@angular/core';
 import {
   MatCell,
   MatCellDef,
@@ -54,7 +54,6 @@ import { TableService } from '@shared/shared-ui/table/table-service';
     { provide: TableService },
   ],
   templateUrl: './table.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './table.scss',
 })
 export class Table<T extends Record<string, any>> {

@@ -1,4 +1,4 @@
-import { Component, DestroyRef, effect, inject, OnDestroy, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DestroyRef, effect, inject, OnDestroy, signal } from '@angular/core';
 import { ModalDataConfiguration } from '@shared/model-ui/modal-configuration/modal-data-configuration/modal-data-configuration';
 import { CreateDocumentRequest, DocumentDto } from '@core/dtos';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
@@ -16,7 +16,6 @@ import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe
   imports: [ModalBase, FormField, FormsModule, TranslateFallbackPipe, ReactiveFormsModule],
   providers: [DocumentService],
   templateUrl: './document-modal.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './document-modal.scss',
 })
 export class DocumentModal implements OnDestroy {

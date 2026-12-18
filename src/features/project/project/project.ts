@@ -1,4 +1,4 @@
-import { Component, inject, Injector, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, Injector, OnInit } from '@angular/core';
 import { Button } from '@shared/shared-ui/button/button';
 import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe';
 import { ProjectService } from '@features/project/services/project-service';
@@ -10,7 +10,6 @@ import { Table } from '@shared/shared-ui/table/table';
   imports: [Button, TranslateFallbackPipe, Table],
   providers: [ProjectService],
   templateUrl: './project.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './project.scss',
 })
 export class Project implements OnInit {

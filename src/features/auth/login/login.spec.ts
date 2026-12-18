@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { beforeEach, describe, expect, it } from 'vitest';
 import { Login } from './login';
+import { TranslateService } from '@ngx-translate/core';
 
 describe('Login', () => {
   let component: Login;
@@ -8,7 +9,7 @@ describe('Login', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Login],
+      imports: [Login, TranslateService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Login);

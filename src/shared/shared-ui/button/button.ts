@@ -1,4 +1,4 @@
-import { Component, computed, input, output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { NgClass } from '@angular/common';
 import {
   ButtonConfiguration,
@@ -11,7 +11,6 @@ import {
   selector: 'app-button',
   imports: [NgClass],
   templateUrl: './button.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './button.scss',
 })
 export class Button<T> {
