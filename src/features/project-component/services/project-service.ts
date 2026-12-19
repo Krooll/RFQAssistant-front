@@ -10,7 +10,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ModalDataConfiguration } from '@shared/model-ui/modal-configuration/modal-data-configuration/modal-data-configuration';
 import { DeleteModal } from '@shared/shared-ui/delete-modal/delete-modal';
 import { ModalService } from '@core/services/modal-service/modal-service';
-import { ProjectModal } from '@features/project/project-modal/project-modal';
+import { ProjectModal } from '@features/project-component/project-modal/project-modal';
 import { Router } from '@angular/router';
 import { RouteEndpoints } from '@env/route-endpoints';
 

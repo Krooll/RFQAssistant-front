@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { roleGuard } from '@core/guards/role-guard/role-guard';
 import { loggedGuard } from '@core/guards/logged-guard/logged-guard';
-import { projectResolver } from '@features/project/resolver/project-resolver';
+import { projectResolver } from '@features/project-component/resolver/project-resolver';
 import { Roles } from '@core/core-dtos/roles/roles';
 import { activateUserResolver } from '@features/activate-user-component/resolver/activate-user-resolver';
 import { ActivateUserService } from '@features/activate-user-component/activate-user-service';
@@ -17,7 +17,7 @@ export const routes: Routes = [
   },
   {
     path: 'auth/login',
-    loadComponent: () => import('@features/auth/login/login').then((m) => m.Login),
+    loadComponent: () => import('@features/auth-component/login/login').then((m) => m.Login),
     canActivate: [loggedGuard],
   },
   {
@@ -45,7 +45,7 @@ export const routes: Routes = [
       },
       {
         path: 'project',
-        loadComponent: () => import('@features/project/project/project').then((m) => m.Project),
+        loadComponent: () => import('@features/project-component/project/project').then((m) => m.Project),
         canActivate: [roleGuard],
         data: { roles: [Roles.admin, Roles.manager, Roles.employee] },
       },
@@ -59,7 +59,7 @@ export const routes: Routes = [
       },
       {
         path: 'project/form/:id',
-        loadComponent: () => import('@features/project/project-form/project-form').then((m) => m.ProjectForm),
+        loadComponent: () => import('@features/project-component/project-form/project-form').then((m) => m.ProjectForm),
         canActivate: [roleGuard],
         resolve: { projectData: projectResolver },
         data: { roles: [Roles.admin, Roles.manager, Roles.employee] },

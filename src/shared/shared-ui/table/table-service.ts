@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Roles } from '@core/core-dtos/roles/roles';
-import { ProjectStatuses } from '@features/project/types/project-status/project-status';
+import { ProjectStatuses } from '@features/project-component/types/project-status/project-status';
 
 @Injectable()
 export class TableService {

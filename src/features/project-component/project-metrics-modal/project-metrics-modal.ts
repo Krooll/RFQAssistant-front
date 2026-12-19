@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angul
 import { ModalDataConfiguration } from '@shared/model-ui/modal-configuration/modal-data-configuration/modal-data-configuration';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ModalType } from '@shared/model-ui/modal-configuration/modal-types/modal-types';
-import { ProjectFormService } from '@features/project/services/project-form-service';
+import { ProjectFormService } from '@features/project-component/services/project-form-service';
 import { FormField } from '@shared/shared-ui/form-field/form-field';
 import { ModalBase } from '@shared/shared-ui/modal-base/modal-base';
 import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe';

@@ -1,12 +1,11 @@
 import { Component, effect, inject, Injector, model } from '@angular/core';
 import { SupplierDto } from '@core/dtos';
 import { SupplierProjectService } from '@features/supplier-project/supplier-project-service';
-import { SupplierService } from '@features/supplier-component/supplier-service';
 
 @Component({
   selector: 'app-supplier-project',
   imports: [],
-  providers: [SupplierProjectService, SupplierService],
+  providers: [SupplierProjectService],
   templateUrl: './supplier-project.html',
   styleUrl: './supplier-project.scss',
 })

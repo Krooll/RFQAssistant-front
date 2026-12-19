@@ -8,9 +8,9 @@ import { ModalDataConfiguration } from '@shared/model-ui/modal-configuration/mod
 import { TechnicalSpecificationComponentModal } from '@features/technical-specification-component/technical-specification-component-modal/technical-specification-component-modal';
 import { DeleteModal } from '@shared/shared-ui/delete-modal/delete-modal';
 import { DocumentModal } from '@features/document-component/document-modal/document-modal';
-import { SectionButtons, SectionButtonsTypes } from '@features/project/types/section-buttons/section-buttons';
-import { ProjectStatuses } from '@features/project/types/project-status/project-status';
-import { ProjectMetricsModal } from '@features/project/project-metrics-modal/project-metrics-modal';
+import { SectionButtons, SectionButtonsTypes } from '@features/project-component/types/section-buttons/section-buttons';
+import { ProjectStatuses } from '@features/project-component/types/project-status/project-status';
+import { ProjectMetricsModal } from '@features/project-component/project-metrics-modal/project-metrics-modal';
 import { ModalTypes } from '@shared/model-ui/modal-configuration/modal-types/modal-types';
 import { PageRequestParams } from '@core/core-dtos/page-request-params/page-request-params';
 import {

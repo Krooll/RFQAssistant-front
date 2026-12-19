@@ -1,7 +1,7 @@
 import { Component, inject, Injector, OnInit } from '@angular/core';
 import { Button } from '@shared/shared-ui/button/button';
 import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe';
-import { ProjectService } from '@features/project/services/project-service';
+import { ProjectService } from '@features/project-component/services/project-service';
 import { ButtonTypes } from '@shared/model-ui/button-configuration/button-configuration';
 import { Table } from '@shared/shared-ui/table/table';
 

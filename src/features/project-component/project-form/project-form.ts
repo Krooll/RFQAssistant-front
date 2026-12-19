@@ -3,13 +3,13 @@ import { ProjectDto, UpdateProjectRequest } from '@core/dtos';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslateFallbackPipe } from '@core/pipes/translate-pipe/translate-pipe';
 import { Button } from '@shared/shared-ui/button/button';
-import { ProjectFormService } from '@features/project/services/project-form-service';
+import { ProjectFormService } from '@features/project-component/services/project-form-service';
 import { FormField } from '@shared/shared-ui/form-field/form-field';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { SectionButtonsTypes } from '@features/project/types/section-buttons/section-buttons';
+import { SectionButtonsTypes } from '@features/project-component/types/section-buttons/section-buttons';
 import { DateService } from '@core/services/date-service/date-service';
 import { DownloadService } from '@core/services/download-service/download-service';
-import { ProjectMetrics } from '@features/project/project-metrics/project-metrics';
+import { ProjectMetrics } from '@features/project-component/project-metrics/project-metrics';
 import { NotificationService } from '@core/services/notification-service/notification-service';
 import { Table } from '@shared/shared-ui/table/table';
 import { MetricService } from '@core/services/metric-service/metric-service';
@@ -17,7 +17,7 @@ import { MetricService } from '@core/services/metric-service/metric-service';
 @Component({
   selector: 'app-project-form',
   imports: [TranslateFallbackPipe, FormsModule, ReactiveFormsModule, Button, FormField, ProjectMetrics, Table],
-  providers: [ProjectFormService, MetricService],
+  providers: [ProjectFormService],
   templateUrl: './project-form.html',
   styleUrl: './project-form.scss',
 })
