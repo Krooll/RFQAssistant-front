@@ -1,9 +1,10 @@
 @use 'sass:map';
+@use './colors' as colors;
 
 @forward './flex-config';
 @forward './colors';
 
-@use './colors' as colors;
+@import 'bootstrap-icons/font/bootstrap-icons.css';
 
 *,
 *::before,
@@ -18,18 +19,67 @@ body {
   min-height: 100dvh;
   height: 100%;
   overflow: hidden;
-  font-family: 'Inter', sans-serif !important;
+  font-family: 'Roboto', sans-serif !important;
   background: var(--main-background);
   color: var(--text-color);
 }
 
 //THEMES
-.dark-mode {
+.dark {
   --main-background: #{map.get(colors.$colors, 'black100')};
 }
 
-.light-mode {
-  --main-background: #{map.get(colors.$colors, 'light-gray100')};
+.light {
+  --main-background: #{map.get(colors.$colors, 'main-white')};
+  --main-border: #{map.get(colors.$colors, 'darken-main-gray')};
+
+  --table-header-bg: #{map.get(colors.$colors, 'main-gray')};
+  --table-hover-color: #{map.get(colors.$colors, 'main-blue')};
+  --table-text-color: #{map.get(colors.$colors, 'main-black')};
+  --primary-button-background: #{map.get(colors.$colors, 'main-gray')};
+  --tertiary-button-background: #{map.get(colors.$colors, 'main-gray')};
+  --tertiary-button-border: #{map.get(colors.$colors, 'darken-main-gray')};
+  --input-disable-background: #{map.get(colors.$colors, 'main-gray')};
+  --input-border: #{map.get(colors.$colors, 'darken-main-gray')};
+  --input-background: #{map.get(colors.$colors, 'white')};
+}
+
+//INPUT/SELECT/TEXTAREA
+input,
+select,
+textarea,
+button {
+  font-family: 'Roboto', sans-serif !important;
+}
+
+input,
+select,
+textarea {
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  border: 1px solid var(--main-border) !important;
+}
+
+input,
+select {
+  min-height: 2.2rem;
+}
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+  background-color: var(--input-disable-background);
+  cursor: not-allowed;
+}
+
+textarea {
+  min-height: 3.5rem;
+}
+
+//OPEN MODAL
+.cdk-overlay-backdrop.cdk-overlay-dark-backdrop {
+  background: rgba(0, 0, 0, 0.6) !important;
+  transition: opacity 0.2s ease-in-out;
 }
 
 //SNACKBAR
@@ -81,20 +131,13 @@ p {
   margin: 0.15rem;
 }
 
-.overflow-auto {
-  overflow: auto;
-}
-
 .text-align-center {
   text-align: center;
 }
 
-.font-weight-bold {
-  font-weight: bold;
-}
-
 //CONTAINERS
 .body-container {
+  padding: 0 0.5rem 0 0.5rem;
   height: 100%;
   width: 100%;
   overflow: hidden;
@@ -114,6 +157,7 @@ p {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  border-radius: 0.5rem;
 }
 
 .modal-split-container {
@@ -123,20 +167,4 @@ p {
 .modal-list-container {
   height: 14rem;
   overflow-y: auto;
-}
-
-//ITEMS
-.list-item {
-  border: 1px solid black;
-  border-radius: 0.25rem;
-}
-
-input,
-select,
-textarea {
-  font-family: 'Inter', sans-serif !important;
-  min-height: 2rem;
-  padding: 0.25rem;
-  border-radius: 0.25rem;
-  border: 1px solid;
 }

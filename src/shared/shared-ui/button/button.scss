@@ -1,9 +1,9 @@
-@use 'sass:map';
-@use '../../../global-styles/styles' as globalStyles;
-
 .btn {
   cursor: pointer;
   width: 100%;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
 
   &:disabled,
   &[disabled] {
@@ -29,7 +29,46 @@
   height: 4rem;
 }
 
+.primary {
+  background-color: var(--primary-button-background);
+  border: 1px solid transparent;
+  transition: 0.2s ease-in;
+
+  &:hover {
+    border-color: var(--tertiary-button-border) !important;
+  }
+
+  &.active {
+    border: 1px solid transparent;
+    background: var(--tertiary-button-background);
+  }
+}
+
+.secondary {
+  border: 1px solid var(--tertiary-button-border);
+  background: none !important;
+  transition: 0.2s ease-in;
+
+  &:hover {
+    background: var(--tertiary-button-background);
+    border: 1px solid transparent;
+  }
+
+  &.active {
+    background: var(--tertiary-button-background) !important;
+  }
+}
+
 .transparent {
   background: none;
-  border: none;
+  transition: 0.2s ease-in;
+
+  &:hover {
+    border-color: var(--tertiary-button-border) !important;
+  }
+
+  &.active {
+    border: 1px solid transparent;
+    background: var(--tertiary-button-background);
+  }
 }

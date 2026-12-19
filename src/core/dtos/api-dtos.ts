@@ -495,7 +495,7 @@ export interface components {
     CreateMaterialRequest: {
       name: string;
       description?: string;
-      disable?: boolean;
+      disable: boolean;
     };
     CreateDocumentRequest: {
       /** Format: int64 */
@@ -601,7 +601,7 @@ export interface components {
       id: number;
       name: string;
       description?: string;
-      disable?: boolean;
+      disable: boolean;
     };
     UpdateComponentRequest: {
       /** Format: int64 */
@@ -623,10 +623,10 @@ export interface components {
       sort?: string[];
     };
     PageUserDto: {
-      /** Format: int32 */
-      totalPages?: number;
       /** Format: int64 */
       totalElements?: number;
+      /** Format: int32 */
+      totalPages?: number;
       /** Format: int32 */
       size?: number;
       content?: components['schemas']['UserDto'][];
@@ -643,11 +643,11 @@ export interface components {
     PageableObject: {
       /** Format: int64 */
       offset?: number;
-      /** Format: int32 */
-      pageNumber?: number;
+      paged?: boolean;
       /** Format: int32 */
       pageSize?: number;
-      paged?: boolean;
+      /** Format: int32 */
+      pageNumber?: number;
       sort?: components['schemas']['SortObject'];
       unpaged?: boolean;
     };
@@ -657,10 +657,10 @@ export interface components {
       unsorted?: boolean;
     };
     PageSupplierDto: {
-      /** Format: int32 */
-      totalPages?: number;
       /** Format: int64 */
       totalElements?: number;
+      /** Format: int32 */
+      totalPages?: number;
       /** Format: int32 */
       size?: number;
       content?: components['schemas']['SupplierDto'][];
@@ -675,10 +675,10 @@ export interface components {
       empty?: boolean;
     };
     PageSimpleProjectDto: {
-      /** Format: int32 */
-      totalPages?: number;
       /** Format: int64 */
       totalElements?: number;
+      /** Format: int32 */
+      totalPages?: number;
       /** Format: int32 */
       size?: number;
       content?: components['schemas']['SimpleProjectDto'][];
@@ -712,10 +712,10 @@ export interface components {
       status?: 'ACTIVE' | 'INACTIVE' | 'SUSPENDED';
     };
     PageProcessDto: {
-      /** Format: int32 */
-      totalPages?: number;
       /** Format: int64 */
       totalElements?: number;
+      /** Format: int32 */
+      totalPages?: number;
       /** Format: int32 */
       size?: number;
       content?: components['schemas']['ProcessDto'][];
@@ -730,10 +730,10 @@ export interface components {
       empty?: boolean;
     };
     PageMaterialDto: {
-      /** Format: int32 */
-      totalPages?: number;
       /** Format: int64 */
       totalElements?: number;
+      /** Format: int32 */
+      totalPages?: number;
       /** Format: int32 */
       size?: number;
       content?: components['schemas']['MaterialDto'][];
@@ -748,10 +748,10 @@ export interface components {
       empty?: boolean;
     };
     PageDocumentDto: {
-      /** Format: int32 */
-      totalPages?: number;
       /** Format: int64 */
       totalElements?: number;
+      /** Format: int32 */
+      totalPages?: number;
       /** Format: int32 */
       size?: number;
       content?: components['schemas']['DocumentDto'][];
@@ -766,10 +766,10 @@ export interface components {
       empty?: boolean;
     };
     PageComponentDto: {
-      /** Format: int32 */
-      totalPages?: number;
       /** Format: int64 */
       totalElements?: number;
+      /** Format: int32 */
+      totalPages?: number;
       /** Format: int32 */
       size?: number;
       content?: components['schemas']['ComponentDto'][];

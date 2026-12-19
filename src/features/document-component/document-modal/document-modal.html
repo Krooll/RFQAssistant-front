@@ -4,7 +4,7 @@
   (submitOutput)="onSubmit()"
   (closeOutput)="closeCurrentModal()"
   (updateOutput)="onSubmit()"
-  [buttonDisabled]="formGroup()?.invalid"
+  [buttonDisabled]="$safeNavigationMigration(formGroup()?.invalid)"
 >
   <form [formGroup]="formGroup()!">
     <div class="d-flex flex-column mt-4">

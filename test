@@ -1,0 +1,2 @@
+//open typescript wymaga mniejszej wersji ts, angular 22 wymaga wersji 6 - konflikt podczas npm i ci
+//npm install --save-dev openapi-typescript@7.13.0 --legacy-peer-deps

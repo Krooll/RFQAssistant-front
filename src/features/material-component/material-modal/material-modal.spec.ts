@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { MaterialModal } from './material-modal';
+import { MaterialService } from '@features/material-component/material-service';
 
 describe('MaterialModal', () => {
   let component: MaterialModal;
@@ -8,7 +10,7 @@ describe('MaterialModal', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MaterialModal],
+      imports: [MaterialModal, MaterialService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(MaterialModal);

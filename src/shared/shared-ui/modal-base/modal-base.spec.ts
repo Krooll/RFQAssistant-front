@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { ModalBase } from './modal-base';
+import { TranslateService } from '@ngx-translate/core';
 
 describe('ModalBase', () => {
   let component: ModalBase;
@@ -9,6 +11,7 @@ describe('ModalBase', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ModalBase],
+      providers: [TranslateService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ModalBase);

@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ActivateUser } from './activate-user';
+import { ActivatedRoute } from '@angular/router';
 
 describe('ActivateUser', () => {
   let component: ActivateUser;
@@ -8,7 +9,7 @@ describe('ActivateUser', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ActivateUser],
+      imports: [ActivateUser, ActivatedRoute],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ActivateUser);

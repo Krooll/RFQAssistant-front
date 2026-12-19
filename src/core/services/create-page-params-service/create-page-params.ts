@@ -23,6 +23,14 @@ export class CreatePageParamsService {
       params = params.set('sort', options.sort);
     }
 
+    if (options.spec) {
+      Object.entries(options.spec).forEach(([key, value]) => {
+        if (value !== null && value !== undefined && value !== '' && value !== false) {
+          params = params.set(key, value.toString());
+        }
+      });
+    }
+
     return params;
   }
 }

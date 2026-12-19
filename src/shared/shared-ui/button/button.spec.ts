@@ -1,10 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { Button } from './button';
 
 describe('Button', () => {
-  let component: Button;
-  let fixture: ComponentFixture<Button>;
+  let component: Button<unknown>;
+  let fixture: ComponentFixture<Button<unknown>>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({

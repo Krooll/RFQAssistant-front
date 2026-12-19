@@ -4,7 +4,7 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 import { provideTranslateService, TranslateLoader, TranslateService } from '@ngx-translate/core';
 import { HttpLoaderFactory } from '@core/pipes/translate-pipe/translate-loader';
-import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common/http';
+import { HttpClient, provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { Translate } from '@core/services/translate-service/translate';
 import { AuthInterceptor } from '@core/interceptors/authInterceptor';
 import { ErrorInterceptor } from '@core/interceptors/errorInterceptor';
@@ -12,7 +12,7 @@ import { ErrorInterceptor } from '@core/interceptors/errorInterceptor';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes, withComponentInputBinding()),
-    provideHttpClient(withInterceptors([AuthInterceptor, ErrorInterceptor])),
+    provideHttpClient(withXhr(), withInterceptors([AuthInterceptor, ErrorInterceptor])),
     provideTranslateService({
       fallbackLang: 'pl',
       loader: {

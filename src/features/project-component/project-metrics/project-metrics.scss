@@ -1,0 +1,17 @@
+h2 {
+  margin: 0;
+  border-bottom: 1px solid var(--main-border) !important;
+}
+
+input {
+  width: 6.5rem;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.absolute-close-button {
+  bottom: 10%;
+  right: 0;
+}
